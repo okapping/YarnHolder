@@ -13,3 +13,5 @@ build/
 .swiftpm/xcode/package.xcworkspace/xcuserdata/
 
 .vscode/
+
+TestView.swift

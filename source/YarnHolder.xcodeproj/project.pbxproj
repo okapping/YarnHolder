@@ -10,6 +10,7 @@
 		9257E3442E38FFFB00416E90 /* CropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = 9257E3432E38FFFB00416E90 /* CropViewController */; };
 		9257E3462E38FFFB00416E90 /* TOCropViewController in Frameworks */ = {isa = PBXBuildFile; productRef = 9257E3452E38FFFB00416E90 /* TOCropViewController */; };
 		9271C43C2EF44B7600F59FF3 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9271C43B2EF44B7600F59FF3 /* StoreKit.framework */; };
+		9273862D3018970B00B4543A /* LicenseList in Frameworks */ = {isa = PBXBuildFile; productRef = 9273862C3018970B00B4543A /* LicenseList */; };
 		929F20D82E8C2AC10071D361 /* DevicePpi in Frameworks */ = {isa = PBXBuildFile; productRef = 929F20D72E8C2AC10071D361 /* DevicePpi */; };
 		92CAFF9D2E5DE8B0001EECC4 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 92CAFF9B2E5DE8B0001EECC4 /* Localizable.strings */; };
 		92CAFFA72E609CB8001EECC4 /* Zoomable in Frameworks */ = {isa = PBXBuildFile; productRef = 92CAFFA62E609CB8001EECC4 /* Zoomable */; };
@@ -49,6 +50,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9273862D3018970B00B4543A /* LicenseList in Frameworks */,
 				929F20D82E8C2AC10071D361 /* DevicePpi in Frameworks */,
 				92D8213E2E3525650058080D /* Flow in Frameworks */,
 				92CAFFA72E609CB8001EECC4 /* Zoomable in Frameworks */,
@@ -112,6 +114,7 @@
 				9257E3452E38FFFB00416E90 /* TOCropViewController */,
 				92CAFFA62E609CB8001EECC4 /* Zoomable */,
 				929F20D72E8C2AC10071D361 /* DevicePpi */,
+				9273862C3018970B00B4543A /* LicenseList */,
 			);
 			productName = ItomakiKeitoKun;
 			productReference = 92491E252D7F2A98000166C3 /* YarnHolder.app */;
@@ -147,6 +150,7 @@
 				9257E3422E38FFFA00416E90 /* XCRemoteSwiftPackageReference "TOCropViewController" */,
 				92CAFFA52E609CB8001EECC4 /* XCRemoteSwiftPackageReference "Zoomable" */,
 				929F20D62E8C2AC10071D361 /* XCRemoteSwiftPackageReference "DevicePpi" */,
+				9273862B3018970B00B4543A /* XCRemoteSwiftPackageReference "LicenseList" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 92491E262D7F2A98000166C3 /* Products */;
@@ -332,6 +336,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = YarnHolder/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Yarn Holder";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "I will use the camera.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "I will use photos from my photo library.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -347,7 +352,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "site.natto-king.YarnHolder";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -379,6 +384,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = YarnHolder/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Yarn Holder";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				INFOPLIST_KEY_NSCameraUsageDescription = "I will use the camera.";
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "I will use photos from my photo library.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
@@ -394,7 +400,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.2.0;
+				MARKETING_VERSION = 1.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = "site.natto-king.YarnHolder";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -440,6 +446,14 @@
 				minimumVersion = 2.7.4;
 			};
 		};
+		9273862B3018970B00B4543A /* XCRemoteSwiftPackageReference "LicenseList" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/cybozu/LicenseList";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.0;
+			};
+		};
 		929F20D62E8C2AC10071D361 /* XCRemoteSwiftPackageReference "DevicePpi" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Clafou/DevicePpi";
@@ -476,6 +490,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 9257E3422E38FFFA00416E90 /* XCRemoteSwiftPackageReference "TOCropViewController" */;
 			productName = TOCropViewController;
+		};
+		9273862C3018970B00B4543A /* LicenseList */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9273862B3018970B00B4543A /* XCRemoteSwiftPackageReference "LicenseList" */;
+			productName = LicenseList;
 		};
 		929F20D72E8C2AC10071D361 /* DevicePpi */ = {
 			isa = XCSwiftPackageProductDependency;

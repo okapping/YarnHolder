@@ -1,5 +1,5 @@
 {
-  "originHash" : "9940358479a165c32b35adc11aa35fb116b4a91a21b0752cd49d661d4524e208",
+  "originHash" : "39396da03497e566d6976b8d20f33ff1b7e6325ea1857b98422502ae9a1213ee",
   "pins" : [
     {
       "identity" : "deviceppi",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "89e036ea66f69dee9543310a4af724628c599240",
         "version" : "1.2.24"
+      }
+    },
+    {
+      "identity" : "licenselist",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/cybozu/LicenseList",
+      "state" : {
+        "revision" : "ee1e897acb2c8f3061fca4434cb702e8ddb7a72c",
+        "version" : "2.5.0"
       }
     },
     {
