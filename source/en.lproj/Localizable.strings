@@ -209,7 +209,7 @@
 "KEY_UNLOCK_YARN_LIMIT" = "Remove wool registration limit";
 "KEY_PURCHASED" = "Purchased";
 "KEY_PURCHASE" = "Purchase";
-"" = "";
+"KEY_LICENSE" = "License";
 "" = "";
 "KEY_LAUNDRY_SYMBOL_SELECTION" = "Laundry symbol selection";
 "KEY_HOME_WASHING" = "Home washing";

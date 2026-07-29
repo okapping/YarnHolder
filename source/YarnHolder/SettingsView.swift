@@ -8,6 +8,7 @@
 import Foundation
 import SwiftUI
 import SwiftData
+import LicenseList
 
 struct SettingsView: View {
     @Environment(\.presentationMode) var presentationMode
@@ -126,15 +127,34 @@ struct SettingsView: View {
                 }
                 Section() {
                     HStack {
-                        Label("version", systemImage: "wrench.and.screwdriver")
+                        Label("version", systemImage: "number")
                         Spacer()
-                        Text("1.2.0")
+                        Text("1.2.1")
+                            .font(.callout.bold())
+                            .foregroundStyle(.gray)
+                    }
+                    NavigationLink {
+                        List(Library.libraries, id: \.name) { library in
+                            NavigationLink {
+                                List {
+                                    Text(library.licenseBody)
+                                }
+                                .navigationTitle(library.name)
+                            } label: {
+                                Text(library.name)
+                            }
+                        }
+                        .navigationTitle("KEY_LICENSE")
+                    } label: {
+                        Label("KEY_LICENSE", systemImage: "building.columns")
                     }
                 }
             }
             .navigationTitle("KEY_SETTINGS")
         } detail: {
-            Text("")
+            NavigationStack{
+                Text("")
+            }
         }
         .onAppear{
             tmpAppColorTheme = appColorTheme

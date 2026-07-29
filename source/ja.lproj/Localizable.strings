@@ -209,7 +209,7 @@
 "KEY_UNLOCK_YARN_LIMIT" = "毛糸登録数制限の解除";
 "KEY_PURCHASED" = "購入済み";
 "KEY_PURCHASE" = "購入する";
-"" = "";
+"KEY_LICENSE" = "ライセンス";
 "" = "";
 "KEY_LAUNDRY_SYMBOL_SELECTION" = "洗濯表示選択";
 "KEY_HOME_WASHING" = "家庭洗濯";
