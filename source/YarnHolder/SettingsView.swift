@@ -33,7 +33,9 @@ struct SettingsView: View {
     
     // アプリ名
     private let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
-    
+    // バージョン
+    private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
+
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             Form{
@@ -152,7 +154,7 @@ struct SettingsView: View {
                     HStack {
                         Label("KEY_VERSION", systemImage: "number")
                         Spacer()
-                        Text("1.2.1")
+                        Text(version)
                             .font(.callout.bold())
                             .foregroundStyle(.gray)
                     }
