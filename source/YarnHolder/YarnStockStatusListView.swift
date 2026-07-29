@@ -29,7 +29,6 @@ struct YarnStockStatusListView: View {
                 HStack {
                     Text(status.name)
                     if status.isDefault {
-                        Spacer()
                         Text("KEY_DEFAULT")
                             .font(.caption.bold())
                             .padding(8)
@@ -37,6 +36,12 @@ struct YarnStockStatusListView: View {
                                 Capsule()
                                     .fill(.gray.opacity(0.25))
                             )
+                    }
+                    Spacer()
+                    if let details = status.details {
+                        Text("\(details.count)")
+                            .foregroundColor(.secondary)
+                            .font(.system(.body, design: .rounded))
                     }
                 }
                 .animation(.easeInOut, value: status)
