@@ -18,6 +18,7 @@ struct SettingsView: View {
     @AppStorage(wrappedValue: 0, "appearanceMode") var appearanceMode
     @AppStorage("appColorTheme") var appColorTheme = 10
     @AppStorage("appIcon") var appIcon = ""
+    @AppStorage("titleFont") var titleFont = 0
     @AppStorage("weightUnit") var weightUnit = "g"
     @AppStorage("lengthUnit") var lengthUnit = "m"
     
@@ -76,7 +77,10 @@ struct SettingsView: View {
                     }
                     .tint(Color(getColorTheme(by: tmpAppColorTheme).sysName))
                 }
-                Section {
+                Section (
+                    header: ListTitleView(title: "KEY_DESIGN_SETTINGS")
+                ) {
+                    // テーマカラー
                     Picker(selection: $tmpAppColorTheme) {
                         ForEach(colorThemes, id: \.self) { color in
                             HStack {
@@ -90,6 +94,7 @@ struct SettingsView: View {
                         Label("KEY_THEME_COLOR", systemImage: "paintpalette")
                     }
                     .pickerStyle(.navigationLink)
+                    // 外観モード
                     Picker(
                         selection: $appearanceMode,
                         label: Label("KEY_APPEARANCE_MODE", systemImage: "circle.righthalf.filled")
@@ -99,6 +104,18 @@ struct SettingsView: View {
                         Text("KEY_DARK").tag(2)
                     }
                     .tint(Color(getColorTheme(by: tmpAppColorTheme).sysName))
+                    // タイトルのフォント
+                    Picker(
+                        selection: $titleFont,
+                        label: Label("KEY_TITLE_FONT", systemImage: "textformat")
+                    ) {
+                        Text("KEY_DEFAULT").tag(0)
+                        Text("KEY_GOTHIC").tag(1)
+                    }
+                    .tint(Color(getColorTheme(by: tmpAppColorTheme).sysName))
+
+                }
+                Section {
                     HStack {
                         Button {
                             guard let url = URL(string: UIApplication.openSettingsURLString), UIApplication.shared.canOpenURL(url) else { return }
@@ -127,7 +144,7 @@ struct SettingsView: View {
                 }
                 Section() {
                     HStack {
-                        Label("version", systemImage: "number")
+                        Label("KEY_VERSION", systemImage: "number")
                         Spacer()
                         Text("1.2.1")
                             .font(.callout.bold())
@@ -162,7 +179,6 @@ struct SettingsView: View {
         .onChange(of: tmpAppColorTheme){
             appColorTheme = tmpAppColorTheme
         }
-        
     }
 }
 

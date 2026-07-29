@@ -13,7 +13,8 @@ import Flow
 struct YarnsDetailView: View {
     @Environment(\.modelContext) private var modelContext
     @AppStorage("yarnInfoPickerEdge") var yarnInfoPickerEdge = 0
-    
+    @AppStorage("titleFont") var titleFont = 0
+
     @Environment(YarnInfo.self) var yarnInfo
     
     @State var inputSwatch: InputSwatch = .init()
@@ -98,6 +99,14 @@ struct YarnsDetailView: View {
                 HStack() {
                     Text(yarnInfo.name)
                         .fontWeight(.bold)
+                        .modifier{ content in
+                            if titleFont == 0{
+                                content
+                            } else if titleFont == 1{
+                                content
+                                    .font(.custom("GenJyuuGothicX-P-Bold", size: 20))
+                            }
+                        }
                     if yarnInfo.archiveFlg {
                         Image(systemName: "archivebox.fill")
                             .font(.subheadline)
