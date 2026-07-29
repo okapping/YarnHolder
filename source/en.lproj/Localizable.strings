@@ -214,6 +214,8 @@
 "KEY_PURCHASE" = "Purchase";
 "KEY_VERSION" = "Version";
 "KEY_LICENSE" = "License";
+"KEY_CONTACT_US" = "Contact Us";
+"" = "";
 "" = "";
 "KEY_LAUNDRY_SYMBOL_SELECTION" = "Laundry symbol selection";
 "KEY_HOME_WASHING" = "Home washing";

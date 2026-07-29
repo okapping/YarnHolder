@@ -31,6 +31,9 @@ struct SettingsView: View {
     @State private var columnVisibility =
     NavigationSplitViewVisibility.doubleColumn
     
+    // アプリ名
+    private let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+    
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             Form{
@@ -134,12 +137,15 @@ struct SettingsView: View {
                     }
                 }
                 Section() {
-                    Link(destination: URL(string: "https://okapping.github.io/YarnHolder/")!){
-                        Label("KEY_HELP", systemImage: "questionmark")
-                    }
                     ShareLink("KEY_SHARE_APP", item: URL(string: "https://apps.apple.com/jp/app/yarn-holder/id6756721966")!)
                     Link(destination: URL(string: "https://apps.apple.com/jp/app/id6756721966?action=write-review")!){
                         Label("KEY_REVIEW_ON_APP_STORE", systemImage: "star")
+                    }
+                    Link(destination: URL(string: "https://okapping.github.io/YarnHolder/")!){
+                        Label("KEY_HELP", systemImage: "questionmark")
+                    }
+                    Link(destination: URL(string: mailMessage(to: "app_okapping@zohomail.jp", subject: appName! + " " + String(localized: "KEY_CONTACT_US")))!){
+                        Label("KEY_CONTACT_US", systemImage: "envelope")
                     }
                 }
                 Section() {
@@ -179,6 +185,11 @@ struct SettingsView: View {
         .onChange(of: tmpAppColorTheme){
             appColorTheme = tmpAppColorTheme
         }
+    }
+    func mailMessage(to: String, subject: String = "") -> String {
+        let encodedSubject = subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
+        
+        return "mailto:\(to)?subject=\(encodedSubject)"
     }
 }
 
