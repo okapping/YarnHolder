@@ -20,6 +20,7 @@ struct ContentView: View {
     @AppStorage("appColorTheme") var appColorTheme = 10
     @AppStorage("titleFont") var titleFont = 0
     @AppStorage("selectedTab") var selectedTab = 0
+    @AppStorage("isInitStockStatuses") var isInitStockStatuses = false
     
     @State private var selectedYarn: YarnInfo? = nil
     
@@ -35,7 +36,7 @@ struct ContentView: View {
         // 初期在庫ステータスを設定する
         // 最初のcloudkitの読み込み時間として、10秒後に処理を行う。
         DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-            if stockStatuses.isEmpty {
+            if stockStatuses.isEmpty && !isInitStockStatuses {
                 let statuses = [String(localized: "KEY_NEW"),String(localized: "KEY_UNWOUND"),String(localized: "KEY_RESTORED"),String(localized: "KEY_UNAVAILABLE")]
                 for i in 0..<statuses.count {
                     let newStatus = YarnStockStatus(
@@ -46,6 +47,7 @@ struct ContentView: View {
                     modelContext.insert(newStatus)
                 }
             }
+            isInitStockStatuses = true
         }
     }
     
