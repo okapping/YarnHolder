@@ -64,20 +64,20 @@ struct YarnsDetailView: View {
             }
         }
         .toolbarTitleDisplayMode(.inline)
-        .toolbarBackground(.hidden, for: .navigationBar)
         .modifier{ content in
             if #available(iOS 26.0, *) {
-                content.safeAreaBar(edge: pickerEdge(), spacing: 8) {
-                    Picker("", selection: $selectedTab.animation()) {
-                        Text("KEY_LABEL_INFO").tag(0)
-                        Text("KEY_ADDITIONAL_INFO").tag(1)
-                        Text("KEY_GALLERY").tag(2)
-                    }
-                    .padding()
-                    .pickerStyle(.segmented)
-                    .background(.clear)
-                    .animation(.default, value: yarnInfoPickerEdge)
-                    .matchedGeometryEffect(id: "pickerEdge", in: namespace)
+                content
+                    .safeAreaBar(edge: pickerEdge(), spacing: 8) {
+                        Picker("", selection: $selectedTab.animation()) {
+                            Text("KEY_LABEL_INFO").tag(0)
+                            Text("KEY_ADDITIONAL_INFO").tag(1)
+                            Text("KEY_GALLERY").tag(2)
+                        }
+                        .padding()
+                        .pickerStyle(.segmented)
+                        .background(.clear)
+                        .animation(.default, value: yarnInfoPickerEdge)
+                        .matchedGeometryEffect(id: "pickerEdge", in: namespace)
                 }
             } else {
                 content
@@ -177,7 +177,7 @@ struct YarnsDetailView: View {
             )
         })
     }
-    
+
     private func updateYarnInfo(yarnInfo: YarnInfo) {
         defer {
             inputYarnInfo = .init()
