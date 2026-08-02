@@ -306,8 +306,9 @@ struct StocksDetailView: View {
                     Label("KEY_STOCK_QUANTITY", systemImage: "basket")
                     Spacer()
                     if let wrappedDetails = stock.details{
-                        Text("\(wrappedDetails.count)")
+                        Text(String(format: "%.1f", stock.totalCount) + " / " + "\(wrappedDetails.count)")
                             .contentTransition(.numericText(value: Double(wrappedDetails.count)))
+                            .contentTransition(.numericText(value: Double(stock.totalCount)))
                             .font(.system(.title, design: .rounded))
                     }
                 }

@@ -25,7 +25,16 @@ final class YarnStock {
     
     @Relationship(deleteRule: .cascade, inverse: \YarnStockDetail.yarnStock?)
     var details: [YarnStockDetail]? = []
-    
+    // 総毛糸数（%表示）
+    @Transient var totalCount: Double {
+        var cnt: Double = 0.0
+        if let wrapedDetails = details {
+            for detail in wrapedDetails {
+                cnt = cnt + detail.usageRatio
+            }
+        }
+        return cnt
+    }
     // 総メートル数
     @Transient var totalLength: Double {
         var len: Double = 0.0

@@ -70,7 +70,6 @@ struct StocksListView: View {
                 return stocks.sorted(by: {$0.sampleColor.color.lightness < $1.sampleColor.color.lightness})
             }
         }
-        //        return stocks
     }
     var body: some View {
         List(){
@@ -103,14 +102,6 @@ struct StocksListView: View {
                                 }
                             }
                         }
-                        //                            Divider()
-                        //                            VStack(alignment: .leading) {
-                        //                                Text("KEY_LOT_NUMBER")
-                        //                                    .font(.caption)
-                        //                                    .foregroundColor(.secondary)
-                        //                                Text(yarnStock.lotNumber)
-                        //                            }
-                        //                            Divider()
                         Spacer()
                         // 画像
                         if let image = stock.images.first {
@@ -126,9 +117,8 @@ struct StocksListView: View {
                         }
                         VStack{
                             if let wrappedDetails = stock.details {
-                                Text("\(wrappedDetails.count)")
+                                Text(String(format: "%.1f", stock.totalCount) + " / " + "\(wrappedDetails.count)")
                                     .font(.system(.title, design: .rounded))
-                                    .fontWeight(.bold)
                                     .padding(.horizontal, 4)
                             } else {
                                 Text("0")
@@ -200,8 +190,6 @@ struct StocksListView: View {
         .listStyle(.sidebar)
         .navigationTitle("KEY_ALL_STASH")
         .toolbarTitleDisplayMode(.large)
-        
-        //        Text("StocksListView")
     }
 }
 
