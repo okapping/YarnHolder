@@ -191,6 +191,7 @@
 "" = "";
 "KEY_SETTINGS" = "設定";
 "KEY_ADVANCED_SETTINGS" = "詳細設定";
+"KEY_DESIGN_SETTINGS" = "デザイン設定";
 "KEY_THEME_COLOR" = "テーマカラー";
 "KEY_APP_ICON" = "アプリアイコン";
 "KEY_NOTIFICATIONS" = "通知";
@@ -198,6 +199,8 @@
 "KEY_AUTOMATIC" = "自動";
 "KEY_LIGHT" = "ライト";
 "KEY_DARK" = "ダーク";
+"KEY_TITLE_FONT" = "タイトルフォント";
+"KEY_GOTHIC" = "ゴシック体";
 "KEY_LANGUAGE" = "言語";
 "KEY_HELP" = "ヘルプ";
 "KEY_FEEDBACK" = "フィードバック";
@@ -209,7 +212,10 @@
 "KEY_UNLOCK_YARN_LIMIT" = "毛糸登録数制限の解除";
 "KEY_PURCHASED" = "購入済み";
 "KEY_PURCHASE" = "購入する";
+"KEY_VERSION" = "バージョン";
 "KEY_LICENSE" = "ライセンス";
+"KEY_CONTACT_US" = "お問い合わせ";
+"" = "";
 "" = "";
 "KEY_LAUNDRY_SYMBOL_SELECTION" = "洗濯表示選択";
 "KEY_HOME_WASHING" = "家庭洗濯";

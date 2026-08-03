@@ -10,12 +10,17 @@ import SwiftData
 
 
 struct ContentView: View {
+    init(){
+    }
     @Environment(\.modelContext) private var modelContext
     @Environment(\.colorScheme) var colorScheme
     
     @Query var stockStatus: [YarnStockStatus]
     
     @AppStorage("appColorTheme") var appColorTheme = 10
+    @AppStorage("titleFont") var titleFont = 0
+    @AppStorage("selectedTab") var selectedTab = 0
+    @AppStorage("isInitStockStatuses") var isInitStockStatuses = false
     
     @State private var selectedYarn: YarnInfo? = nil
     
@@ -23,17 +28,17 @@ struct ContentView: View {
     @State private var visibility: NavigationSplitViewVisibility = .all
     
     @Query var stockStatuses: [YarnStockStatus]
+    
+    @State private var refreshID = UUID()
+    
     public func FirstLaunch() {
         
         // 初期在庫ステータスを設定する
         // 最初のcloudkitの読み込み時間として、10秒後に処理を行う。
         DispatchQueue.main.asyncAfter(deadline: .now() + 10) {
-            if stockStatuses.isEmpty {
+            if stockStatuses.isEmpty && !isInitStockStatuses {
                 let statuses = [String(localized: "KEY_NEW"),String(localized: "KEY_UNWOUND"),String(localized: "KEY_RESTORED"),String(localized: "KEY_UNAVAILABLE")]
-                //            let statuses = ["KEY_NEW","KEY_UNWOUND","KEY_RESTORED","KEY_UNAVAILABLE"]
-                // yarn stock status
                 for i in 0..<statuses.count {
-                    //                let localName = LocalizedStringKey(statuses[i])
                     let newStatus = YarnStockStatus(
                         orderIndex: i,
                         name: statuses[i],
@@ -42,11 +47,12 @@ struct ContentView: View {
                     modelContext.insert(newStatus)
                 }
             }
+            isInitStockStatuses = true
         }
     }
     
     var body: some View {
-        TabView{
+        TabView(selection: $selectedTab){
             NavigationSplitView(columnVisibility: $visibility) {
                 FoldersListView()
                     .tint(Color(getColorTheme(by: appColorTheme).sysName))
@@ -72,28 +78,69 @@ struct ContentView: View {
                     .padding()
                 }
             }
+            .tag(0)
             .tint(Color(getColorTheme(by: appColorTheme).sysName))
             .tabItem {
                 Label("KEY_STASH", image: "yarn")
             }
             ToolsListVIew()
+                .tag(1)
                 .tint(Color(getColorTheme(by: appColorTheme).sysName))
                 .tabItem {
                     Label("KEY_TOOLS", systemImage: "wrench.and.screwdriver")
                 }
             SettingsView()
+                .tag(2)
                 .tint(Color(getColorTheme(by: appColorTheme).sysName))
                 .tabItem {
                     Label("KEY_SETTINGS", systemImage: "gearshape")
                 }
             
         }
+        .id(refreshID)
         .tint(Color(getColorTheme(by: appColorTheme).sysName))
         .onAppear{
             FirstLaunch()
+            
+            // フォントの反映
+            applyTitleFont()
         }
+        .onChange(of: appColorTheme){
+            withAnimation{
+                refreshID = UUID()
+            }
+        }
+        .onChange(of: titleFont){
+            applyTitleFont()
+            withAnimation{
+                refreshID = UUID()
+            }
+        }
+        
     }
-    init() {
+    public func applyTitleFont(){
+        if titleFont == 0 {
+            // デフォルトのフォント
+            let largeTitle = UIFont.preferredFont(forTextStyle: .largeTitle)
+            UINavigationBar.appearance().largeTitleTextAttributes = [
+                .font: UIFont.systemFont(ofSize: largeTitle.pointSize, weight: .bold)
+            ]
+            let smallTitle = UIFont.preferredFont(forTextStyle: .title3)
+            UINavigationBar.appearance().titleTextAttributes = [
+                .font: UIFont.systemFont(ofSize: smallTitle.pointSize, weight: .semibold)
+            ]
+            
+        } else if titleFont == 1 {
+            // ゴシック体
+            let largeTitle = UIFont.preferredFont(forTextStyle: .largeTitle)
+            UINavigationBar.appearance().largeTitleTextAttributes = [
+                .font: UIFont(name: "GenJyuuGothicX-P-Bold", size: largeTitle.pointSize-2.0)!
+            ]
+            let smallTitle = UIFont.preferredFont(forTextStyle: .title3)
+            UINavigationBar.appearance().titleTextAttributes = [
+                .font: UIFont(name: "GenJyuuGothicX-P-Bold", size: smallTitle.pointSize)!
+            ]
+        }
     }
 }
 

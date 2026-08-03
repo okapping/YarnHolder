@@ -191,6 +191,7 @@
 "" = "";
 "KEY_SETTINGS" = "Settings";
 "KEY_ADVANCED_SETTINGS" = "Advanced Settings";
+"KEY_DESIGN_SETTINGS" = "Design Settings";
 "KEY_THEME_COLOR" = "Theme Color";
 "KEY_APP_ICON" = "App Icon";
 "KEY_NOTIFICATIONS" = "Notifications";
@@ -198,6 +199,8 @@
 "KEY_AUTOMATIC" = "Automatic";
 "KEY_LIGHT" = "Light";
 "KEY_DARK" = "Dark";
+"KEY_TITLE_FONT" = "Title Font";
+"KEY_GOTHIC" = "Gothic typeface";
 "KEY_LANGUAGE" = "Language";
 "KEY_HELP" = "Help";
 "KEY_FEEDBACK" = "Feedback";
@@ -209,7 +212,10 @@
 "KEY_UNLOCK_YARN_LIMIT" = "Remove wool registration limit";
 "KEY_PURCHASED" = "Purchased";
 "KEY_PURCHASE" = "Purchase";
+"KEY_VERSION" = "Version";
 "KEY_LICENSE" = "License";
+"KEY_CONTACT_US" = "Contact Us";
+"" = "";
 "" = "";
 "KEY_LAUNDRY_SYMBOL_SELECTION" = "Laundry symbol selection";
 "KEY_HOME_WASHING" = "Home washing";

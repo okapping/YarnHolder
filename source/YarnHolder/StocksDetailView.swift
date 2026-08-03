@@ -18,6 +18,7 @@ struct StocksDetailView: View {
     
     @AppStorage("weightUnit") var weightUnit = "g"
     @AppStorage("lengthUnit") var lengthUnit = "m"
+    @AppStorage("titleFont") var titleFont = 0
     
     //    @State var stock: YarnStock
     
@@ -305,8 +306,9 @@ struct StocksDetailView: View {
                     Label("KEY_STOCK_QUANTITY", systemImage: "basket")
                     Spacer()
                     if let wrappedDetails = stock.details{
-                        Text("\(wrappedDetails.count)")
+                        Text(String(format: "%.1f", stock.totalCount) + " / " + "\(wrappedDetails.count)")
                             .contentTransition(.numericText(value: Double(wrappedDetails.count)))
+                            .contentTransition(.numericText(value: Double(stock.totalCount)))
                             .font(.system(.title, design: .rounded))
                     }
                 }
@@ -454,6 +456,14 @@ struct StocksDetailView: View {
                     if let wrappedYarn = stock.yarnInfo{
                         Text(wrappedYarn.name)
                             .fontWeight(.bold)
+                            .modifier{ content in
+                                if titleFont == 0{
+                                    content
+                                } else if titleFont == 1{
+                                    content
+                                        .font(.custom("GenJyuuGothicX-P-Bold", size: 20))
+                                }
+                            }
                     }
                     Rectangle()
                         .fill(tmpColor)

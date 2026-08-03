@@ -48,7 +48,16 @@ final class YarnInfo {
         }
         return cnt
     }
-    
+    @Transient var stocksCountPer: Double {
+        var cnt = 0.0
+        if let unwrappedStocks = stocks {
+            for stock in unwrappedStocks {
+                cnt = cnt + stock.totalCount
+            }
+        }
+        return cnt
+    }
+
     var createdAt: Date = Date()
     
     var folder: Folder? = nil

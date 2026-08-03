@@ -59,11 +59,21 @@ struct UpperTabView: View {
 
 struct ListTitleView: View {
     @State var title: String
+    @AppStorage("titleFont") var titleFont = 0
     
     var body: some View {
         Text(LocalizedStringKey(title))
-            .font(.headline)
             .foregroundColor(.primary)
+            .modifier{ content in
+                if titleFont == 0{
+                    content
+                        .font(.headline)
+                } else if titleFont == 1{
+                    content
+                        .font(.custom("GenJyuuGothicX-P-Bold", size: 17))
+                }
+            }
+
     }
 }
 

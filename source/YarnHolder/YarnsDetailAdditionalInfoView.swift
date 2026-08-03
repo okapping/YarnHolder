@@ -198,9 +198,8 @@ struct YarnsDetailAdditionalInfoView: View {
                                 }
                                 VStack{
                                     if let wrappedDetails = stock.details{
-                                        Text("\(wrappedDetails.count)")
+                                        Text(String(format: "%.1f", stock.totalCount) + " / " + "\(wrappedDetails.count)")
                                             .font(.system(.title, design: .rounded))
-                                            .fontWeight(.bold)
                                             .padding(.horizontal, 4)
                                     }
                                     Text("\(String(format: "%.1f", stock.totalWeight)) \(weightUnit)")

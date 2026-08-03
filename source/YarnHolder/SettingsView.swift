@@ -18,6 +18,7 @@ struct SettingsView: View {
     @AppStorage(wrappedValue: 0, "appearanceMode") var appearanceMode
     @AppStorage("appColorTheme") var appColorTheme = 10
     @AppStorage("appIcon") var appIcon = ""
+    @AppStorage("titleFont") var titleFont = 0
     @AppStorage("weightUnit") var weightUnit = "g"
     @AppStorage("lengthUnit") var lengthUnit = "m"
     
@@ -30,6 +31,11 @@ struct SettingsView: View {
     @State private var columnVisibility =
     NavigationSplitViewVisibility.doubleColumn
     
+    // アプリ名
+    private let appName = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+    // バージョン
+    private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
+
     var body: some View {
         NavigationSplitView(columnVisibility: $columnVisibility) {
             Form{
@@ -76,7 +82,10 @@ struct SettingsView: View {
                     }
                     .tint(Color(getColorTheme(by: tmpAppColorTheme).sysName))
                 }
-                Section {
+                Section (
+                    header: ListTitleView(title: "KEY_DESIGN_SETTINGS")
+                ) {
+                    // テーマカラー
                     Picker(selection: $tmpAppColorTheme) {
                         ForEach(colorThemes, id: \.self) { color in
                             HStack {
@@ -90,6 +99,7 @@ struct SettingsView: View {
                         Label("KEY_THEME_COLOR", systemImage: "paintpalette")
                     }
                     .pickerStyle(.navigationLink)
+                    // 外観モード
                     Picker(
                         selection: $appearanceMode,
                         label: Label("KEY_APPEARANCE_MODE", systemImage: "circle.righthalf.filled")
@@ -99,6 +109,18 @@ struct SettingsView: View {
                         Text("KEY_DARK").tag(2)
                     }
                     .tint(Color(getColorTheme(by: tmpAppColorTheme).sysName))
+                    // タイトルのフォント
+                    Picker(
+                        selection: $titleFont,
+                        label: Label("KEY_TITLE_FONT", systemImage: "textformat")
+                    ) {
+                        Text("KEY_DEFAULT").tag(0)
+                        Text("KEY_GOTHIC").tag(1)
+                    }
+                    .tint(Color(getColorTheme(by: tmpAppColorTheme).sysName))
+
+                }
+                Section {
                     HStack {
                         Button {
                             guard let url = URL(string: UIApplication.openSettingsURLString), UIApplication.shared.canOpenURL(url) else { return }
@@ -117,19 +139,22 @@ struct SettingsView: View {
                     }
                 }
                 Section() {
-                    Link(destination: URL(string: "https://okapping.github.io/YarnHolder/")!){
-                        Label("KEY_HELP", systemImage: "questionmark")
-                    }
                     ShareLink("KEY_SHARE_APP", item: URL(string: "https://apps.apple.com/jp/app/yarn-holder/id6756721966")!)
                     Link(destination: URL(string: "https://apps.apple.com/jp/app/id6756721966?action=write-review")!){
                         Label("KEY_REVIEW_ON_APP_STORE", systemImage: "star")
                     }
+                    Link(destination: URL(string: "https://okapping.github.io/YarnHolder/")!){
+                        Label("KEY_HELP", systemImage: "questionmark")
+                    }
+                    Link(destination: URL(string: mailMessage(to: "app_okapping@zohomail.jp", subject: appName! + " " + String(localized: "KEY_CONTACT_US")))!){
+                        Label("KEY_CONTACT_US", systemImage: "envelope")
+                    }
                 }
                 Section() {
                     HStack {
-                        Label("version", systemImage: "number")
+                        Label("KEY_VERSION", systemImage: "number")
                         Spacer()
-                        Text("1.2.1")
+                        Text(version)
                             .font(.callout.bold())
                             .foregroundStyle(.gray)
                     }
@@ -162,7 +187,11 @@ struct SettingsView: View {
         .onChange(of: tmpAppColorTheme){
             appColorTheme = tmpAppColorTheme
         }
+    }
+    func mailMessage(to: String, subject: String = "") -> String {
+        let encodedSubject = subject.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
         
+        return "mailto:\(to)?subject=\(encodedSubject)"
     }
 }
 
