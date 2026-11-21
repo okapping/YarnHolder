@@ -249,17 +249,14 @@ struct ToolsSizeConversionView: View {
 //        }
 //        .toolbarBackground(.hidden, for: .navigationBar)
         .toolbar{
-            ToolbarItem(placement: .keyboard){
-                HStack{
-                    Spacer()
-                    Button{
-                        focus = false
-                    }label: {
-                        Text("KEY_DONE")
-                    }
+            ToolbarItemGroup(placement: .keyboard){
+                Spacer()
+                Button{
+                    focus = false
+                }label: {
+                    Text("KEY_DONE")
                 }
             }
-
         }
         .onChange(of: inputNumber){
             withAnimation{

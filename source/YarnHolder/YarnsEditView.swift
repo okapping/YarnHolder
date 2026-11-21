@@ -104,7 +104,9 @@ struct YarnsEditView: View {
                                     Text(name).tag(material.id as Int)
                                 }
                             }
+                            Spacer()
                             Divider()
+                            Spacer()
                             HStack {
                                 TextField("100", value: $yarnMaterial.percentage, format: .number)
                                     .frame(width : 80.0)
@@ -298,7 +300,6 @@ struct YarnsEditView: View {
                                     Text(dispNeedleSizeLabel(from: needle))
                                         .foregroundColor(.accentColor)
                                 }
-
                             }
                         }
                     }
@@ -360,15 +361,13 @@ struct YarnsEditView: View {
                     }
                     .disabled(buttonIsDisabled)
                 }
-                ToolbarItem(placement: .keyboard){
-                    HStack{
-                        Spacer()
-                        Button{
-                            focus = false
-                            focusName = false
-                        }label: {
-                            Text("KEY_DONE")
-                        }
+                ToolbarItemGroup(placement: .keyboard){
+                    Spacer()
+                    Button{
+                        focus = false
+                        focusName = false
+                    }label: {
+                        Text("KEY_DONE")
                     }
                 }
                 
@@ -380,7 +379,9 @@ struct YarnsEditView: View {
         .onAppear{
             checkButtonIsDisabled()
             if isEntry {
-                self.focusName = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                    self.focusName = true
+                }
             }
         }
     }
@@ -389,21 +390,21 @@ struct YarnsEditView: View {
     }
 }
 
-//#Preview {
-//    @Previewable @State var inputYarnInfo: InputYarnInfo = .init()
-//    @Previewable @State var inputYarnMaterials: [InputYarnMaterial] = [.init()]
-//    @Previewable @State var inputComplete = false
-//    @Previewable @State var isEntry = true
-//    @Previewable @State var selectFolder: Folder? = Folder(orderIndex: 0, name: "テストフォルダ", colorName: selectColors.randomElement()! )
-//
-//    NavigationStack {
-//        YarnsEditView(
-//            inputYarnInfo: $inputYarnInfo,
-//            inputYarnMaterials: $inputYarnMaterials,
-//            //        inputYarnStocks: .constant([InputYarnStock()]),
-//            inputComplete: $inputComplete,
-//            isEntry: isEntry,
-//            selectFolder: selectFolder
-//        )
-//    }
-//}
+#Preview {
+    @Previewable @State var inputYarnInfo: InputYarnInfo = .init()
+    @Previewable @State var inputYarnMaterials: [InputYarnMaterial] = [.init()]
+    @Previewable @State var inputComplete = false
+    @Previewable @State var isEntry = true
+    @Previewable @State var selectFolder: Folder? = Folder(orderIndex: 0, name: "テストフォルダ", colorName: selectColors.randomElement()! )
+
+    NavigationStack {
+        YarnsEditView(
+            inputYarnInfo: $inputYarnInfo,
+            inputYarnMaterials: $inputYarnMaterials,
+            //        inputYarnStocks: .constant([InputYarnStock()]),
+            inputComplete: $inputComplete,
+            isEntry: isEntry,
+            selectFolder: selectFolder
+        )
+    }
+}

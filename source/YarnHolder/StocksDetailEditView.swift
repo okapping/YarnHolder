@@ -193,16 +193,14 @@ struct StocksDetailEditView: View {
             }
         }
         .toolbar {
-            ToolbarItem(placement: .keyboard){
-                HStack{
-                    Spacer()
-                    Button{
-                        focus = false
-                        focusForWeight = false
-                        focusForLength = false
-                    }label: {
-                        Text("KEY_DONE")
-                    }
+            ToolbarItemGroup(placement: .keyboard){
+                Spacer()
+                Button{
+                    focus = false
+                    focusForWeight = false
+                    focusForLength = false
+                }label: {
+                    Text("KEY_DONE")
                 }
             }
         }

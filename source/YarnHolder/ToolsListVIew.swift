@@ -90,15 +90,17 @@ struct ToolsListVIew: View {
                         )
                     }
                 }
+                #if DEBUG
                 // ***********DEBUG***********
-//                                Section{
-//                                    NavigationLink{
-//                                        DebugView()
-//                                    } label: {
-//                                        Text("デバック")
-//                                    }
-//                                }
+                                Section{
+                                    NavigationLink{
+                                        DebugView()
+                                    } label: {
+                                        Text("デバック")
+                                    }
+                                }
                 // ***********DEBUG***********
+                #endif
             }
             .navigationTitle("KEY_TOOLS")
         } detail: {

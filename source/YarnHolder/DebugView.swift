@@ -10,6 +10,7 @@ import SwiftData
 
 struct DebugView: View {
     @Environment(\.modelContext) private var modelContext
+    @AppStorage("unlockFeature") var unlockFeature: Bool = false
     @Query var tags: [Tag]
     
     var body: some View {
@@ -25,6 +26,7 @@ struct DebugView: View {
                     modelContext.delete(tag)
                 }
             }
+            Toggle("課金状態変更", isOn: $unlockFeature)
         }
 
     }

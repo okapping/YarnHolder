@@ -9,18 +9,7 @@ import Foundation
 import SwiftUI
 import SwiftData
 
-//struct TagsEditView: View {
-//    @Binding var selectTags: [Tag]
-//    var body: some View {
-//        NavigationStack {
-//            TagsSelectView(selectTags: $selectTags)
-//        }
-//    }
-//}
 struct TagsEditView: View {
-//    @Environment(\.modelContext) var context
-//    @Query private var tags: [Tag]
-    
     @Environment(\.presentationMode) var presentationMode
     
     @Binding var inputTag: InputTag
@@ -34,23 +23,12 @@ struct TagsEditView: View {
     var body: some View {
         NavigationStack {
             List {
-//                HStack {
-//                    Spacer()
-//                    Image(systemName: "tag.fill")
-//                        .resizable()
-//                        .scaledToFill()
-//                        .frame(width: 60, height: 60)
-//                        .foregroundColor(inputTag.color)
-//                        
-//                    Spacer()
-//                }
-//                .listRowBackground(Color.clear)
                 Section {
                     TextField("KEY_NAME", text: $inputTag.name)
                         .font(.title)
                         .padding(4)
                         .multilineTextAlignment(.center)
-                        .focused(self.$focus)
+                        .focused($focus)
                 }
                 Section {
                     HStack {
@@ -70,7 +48,6 @@ struct TagsEditView: View {
 
                 }
             }
-//            .navigationTitle(isEntry ? "KEY_ADD_TAG" : "KEY_EDIT_TAG")
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -102,28 +79,24 @@ struct TagsEditView: View {
                     }
                     .disabled(buttonIsDisabled)
                 }
-//                ToolbarItem(placement: .keyboard){
-//                    HStack{
-//                        Spacer()
-//                        Button{
-//                            focus = false
-//                        }label: {
-//                            Image(systemName: "keyboard.chevron.compact.down")
-//                Text("KEY_DONE")
-//                        }
-//                    }
-//                }
-                
+                ToolbarItemGroup(placement: .keyboard){
+                    Spacer()
+                    Button{
+                        focus = false
+                    }label: {
+                        Text("KEY_DONE")
+                    }
+                }
             }
             .onChange(of: inputTag.name) { _, _ in
                 checkButtonIsDisabled()
             }
-
-
         }
         .onAppear{
             checkButtonIsDisabled()
-            self.focus = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                self.focus = true
+            }
         }
 
     }
@@ -135,4 +108,3 @@ struct TagsEditView: View {
 #Preview {
     TagsEditView(inputTag: .constant(.init()), inputComplete: .constant(false), isEntry: true)
 }
-

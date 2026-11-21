@@ -215,7 +215,7 @@
 "KEY_VERSION" = "バージョン";
 "KEY_LICENSE" = "ライセンス";
 "KEY_CONTACT_US" = "お問い合わせ";
-"" = "";
+"KEY_RESTORE" = "復元はこちら";
 "" = "";
 "KEY_LAUNDRY_SYMBOL_SELECTION" = "洗濯表示選択";
 "KEY_HOME_WASHING" = "家庭洗濯";
