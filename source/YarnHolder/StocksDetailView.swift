@@ -31,6 +31,7 @@ struct StocksDetailView: View {
     
     @State private var ipModel:ImagePreviewModel = .init()
     @State private var stockImageDatas: [ImageData] = []
+    
     @Namespace private var namespace
     
     @FocusState private var focus: Bool
@@ -188,6 +189,8 @@ struct StocksDetailView: View {
                     ScrollView(.horizontal, showsIndicators: true) {
                         HStack {
                             ForEach(Array(stockImageDatas.enumerated()), id: \.element.id) { i, image in
+                                // ↓本当は、contextMenuの形式（ギャラリータブと同じ）にしたいんだけど、
+                                // .contextMenuだと、Listでは個別で反応ができない（行ごとに反応してしまう）ので、保留！
                                 Menu{
                                     Button(role: .destructive) {
                                         withAnimation{
@@ -392,7 +395,6 @@ struct StocksDetailView: View {
                             Button(role: .destructive) {
                                 withAnimation{
                                     modelContext.delete(detail)
-                                    //                                    try? modelContext.save()
                                     renumberStockDetail()
                                     try? modelContext.save()
                                 }
@@ -415,8 +417,6 @@ struct StocksDetailView: View {
             }
             
             // *********************
-            // *********************
-            // *********************
             
         }
         .onAppear{
@@ -427,29 +427,10 @@ struct StocksDetailView: View {
             stockImageDatas = stock.images.map { ImageData(data: $0) }
             tmpColor = stock.sampleColor.color
         }
-        // これをつけると、デフォルトでセクションの開閉ができるようになるが、
+        // .listStyle(.sidebar)をつけると、デフォルトでセクションの開閉ができるようになるが、
         // ipadでの見た目がそっけなくなってしまうので、自前で実装する。
         //        .listStyle(.sidebar)
         .toolbarTitleDisplayMode(.inline)
-        //        .safeAreaInset(edge: .top) {
-        //            if showInfo {
-        //                TabView{
-        //                    List{
-        //                        Text("1")
-        //                        Text("1")
-        //                        Text("1")
-        //                    }
-        //                    List{
-        //                        Text("2")
-        //                        Text("2")
-        //                        Text("2")
-        //                    }
-        //                }
-        //                .tabViewStyle(.page)
-        //                .frame(width: .infinity, height: 200)
-        //
-        //            }
-        //        }
         .toolbar {
             ToolbarItem(placement: .principal) {
                 HStack {
@@ -472,33 +453,14 @@ struct StocksDetailView: View {
                     
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                //                Button{
-                //                    withAnimation{
-                //                        showInfo.toggle()
-                //                    }
-                //                } label: {
-                //                    Image(systemName: showInfo ? "info.circle.fill" : "info.circle")
-                //                }
-            }
-            ToolbarItem(placement: .keyboard){
-                HStack{
-                    Spacer()
-                    Button{
-                        focus = false
-                    }label: {
-                        //                        Image(systemName: "keyboard.chevron.compact.down")
-                        Text("KEY_DONE")
-                    }
+            ToolbarItemGroup(placement: .keyboard){
+                Spacer()
+                Button{
+                    focus = false
+                }label: {
+                    Text("KEY_DONE")
                 }
-            }
-            
-        }
-        //        .fullScreenCover(isPresented: $showFullImage, onDismiss: {
-        //            showImages = []
-        //        }, content: {
-        //            FullImagesView(images: $showImages, selectIndex: $showImageIndex, namespace: namespace)
-        //        })
+            }        }
         .fullScreenCover(isPresented:$ipModel.showSheet){
             ImagePreviewView(imageData: $ipModel.image, sourceId: $ipModel.sourceId, namespace: namespace)
         }
@@ -510,12 +472,21 @@ struct StocksDetailView: View {
             matching: .images,
             photoLibrary: .shared()
         )
+//        .onChange(of: cppModel.selectedPhoto){
+//            Task {
+//                guard let data = try await cppModel.selectedPhoto?.loadTransferable(type: Data.self) else { return }
+//                guard let uiImage = UIImage(data:data) else {return}
+//                cppModel.selectedPhoto = nil
+//                cppModel.getUImage = uiImage
+//            }
+//        }
+
         .onChange(of: selectedPhotos){
             Task {
                 for item in selectedPhotos {
                     guard let data = try await item.loadTransferable(type: Data.self) else { continue }
-                    stock.images.append(data)
-                    try? modelContext.save()
+                    guard let uiImage = UIImage(data:data) else { continue }
+                    getUImage = uiImage
                 }
                 selectedPhotos = []
             }
@@ -527,17 +498,16 @@ struct StocksDetailView: View {
         //画像を得た時
         .onChange(of: getUImage) {
             if let uiImage = getUImage, let imageData = uiImage.jpegData(compressionQuality: 0.3) {
-                stock.images.append(imageData)
-                try? modelContext.save()
+                withAnimation{
+                    // 元データと、表示用データの両方にappend
+                    stock.images.append(imageData)
+                    try? modelContext.save()
+                    stockImageDatas.append(ImageData(data: imageData))
+                }
             }
         }
         
     }
-    //    public func deleteDetails(offsets: IndexSet) {
-    //        var detail = stock.details
-    //        stock.details.remove(atOffsets: offsets)
-    //    }
-    
     private func renumberStockDetail() {
         // orderIndexでソート
         if let wrappedDetails = stock.details{
@@ -551,8 +521,8 @@ struct StocksDetailView: View {
     }
 }
 
-//#Preview {
-//    ContentView()
-//        .modelContainer(previewYarn)
-//}
+#Preview {
+    ContentView()
+        .modelContainer(previewYarn)
+}
 

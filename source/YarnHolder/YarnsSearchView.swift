@@ -12,11 +12,10 @@ import Flow
 struct YarnsSearchView: View {
     @Environment(\.presentationMode) var presentationMode
     
-//    contains
     @Binding var searchData: YarnsSearchContainer
     @Query var tags: [Tag]
     
-    @FocusState private var nameFocus: Bool
+    @FocusState private var focus: Bool
     
     @State private var feedbackForReset: Bool = false
     
@@ -26,7 +25,7 @@ struct YarnsSearchView: View {
                 Section {
                     ZStack {
                         TextField("KEY_NAME", text: $searchData.name)
-                            .focused($nameFocus)
+                            .focused($focus)
                         HStack {
                             Spacer()
                             Button{
@@ -84,7 +83,6 @@ struct YarnsSearchView: View {
                 }
                 .sensoryFeedback(.warning, trigger: feedbackForReset)
             }
-            //            .navigationTitle(isEntry ? "KEY_ADD_TAG" : "KEY_EDIT_TAG")
             .toolbarBackground(.hidden, for: .navigationBar)
             .toolbarTitleDisplayMode(.inline)
             .toolbar {
@@ -92,15 +90,22 @@ struct YarnsSearchView: View {
                     Button {
                         presentationMode.wrappedValue.dismiss()
                     } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .font(.title2)
-                            .symbolRenderingMode(.hierarchical)
+                        Image(systemName: "xmark")
                     }
                 }
+                ToolbarItemGroup(placement: .keyboard){
+                    Spacer()
+                    Button{
+                        focus = false
+                    }label: {
+                        Text("KEY_DONE")
+                    }
+                }
+
             }
         }
 //        .onAppear{
-//            self.nameFocus = true
+//            self.focus = true
 //        }
     }
 }

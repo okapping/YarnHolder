@@ -63,23 +63,7 @@ struct SwatchesEditView: View {
                                         .scaledToFit()
                                         .clipShape(RoundedRectangle(cornerRadius: 10)) // 角を丸くした四角形
                                         .frame(height:150)
-
                                 }
-//                                Image(uiImage: uiImage)
-//                                    .resizable()
-//                                    .scaledToFit()
-//                                    .clipShape(RoundedRectangle(cornerRadius: 10)) // 角を丸くした四角形
-//                                    .frame(height:150)
-//                                    .contextMenu(menuItems: {
-//                                        Button(role: .destructive) {
-//                                            withAnimation {
-//                                                inputSwatch.image = nil
-//                                                selectedPhoto = nil
-//                                            }
-//                                        } label: {
-//                                            Label("KEY_DELETE", systemImage: "trash")
-//                                        }
-//                                    })
                             }
                         } else {
                             ZStack{
@@ -212,22 +196,16 @@ struct SwatchesEditView: View {
                         presentationMode.wrappedValue.dismiss()
                     } label: {
                         Text("KEY_COMPLETE")
-//                            .foregroundColor(buttonIsDisabled ? .secondary : .blue) // ボタンの色を変更
-                    }
-//                    .disabled(buttonIsDisabled)
-                }
-                ToolbarItem(placement: .keyboard){
-                    HStack{
-                        Spacer()
-                        Button{
-                            focus = false
-                        }label: {
-//                            Image(systemName: "keyboard.chevron.compact.down")
-                            Text("KEY_DONE")
-                        }
                     }
                 }
-                
+                ToolbarItemGroup(placement: .keyboard){
+                    Spacer()
+                    Button{
+                        focus = false
+                    }label: {
+                        Text("KEY_DONE")
+                    }
+                }
             }
 
         }

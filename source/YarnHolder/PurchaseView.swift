@@ -23,10 +23,10 @@ struct PurchaseView: View {
                     } else {
                         // 課金が失敗した場合の処理
                         print("error")
-                        print("\(result)")
+                        print(result)
                     }
                 }
-            Button("復元はこちら") {
+            Button("KEY_RESTORE") {
                 Task {
                     do {
                         try await AppStore.sync()
@@ -36,9 +36,13 @@ struct PurchaseView: View {
                             unlockFeature = true
                         } else {
                             // 復元が失敗した場合の処理
+                            print("error")
                         }
                     } catch {
                         // 復元が失敗した場合の処理
+                        print("error")
+                        print(error)
+
                     }
                 }
             }

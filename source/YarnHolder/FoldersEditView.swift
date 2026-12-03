@@ -9,9 +9,6 @@ import SwiftUI
 import Flow
 
 struct FoldersEditView: View {
-    //    @Environment(\.modelContext) var context
-    //    @Query private var tags: [Tag]
-    
     @Environment(\.presentationMode) var presentationMode
     
     @Binding var inputFolder: InputFolder
@@ -31,7 +28,6 @@ struct FoldersEditView: View {
                         .resizable()
                         .scaledToFill()
                         .frame(width: 60, height: 60)
-//                        .foregroundColor(inputFolder.color)
                         .foregroundColor(Color(inputFolder.colorName))
                         .symbolEffect(.bounce, value: inputFolder.colorName)
                     Spacer()
@@ -63,7 +59,6 @@ struct FoldersEditView: View {
                         }
                     }
                 }
-
             }
             .navigationTitle(isEntry ? "KEY_NEW_FOLDER" : "KEY_FOLDER_INFO")
             .toolbarTitleDisplayMode(.inline)
@@ -86,29 +81,24 @@ struct FoldersEditView: View {
                     }
                     .disabled(buttonIsDisabled)
                 }
-                //                ToolbarItem(placement: .keyboard){
-                //                    HStack{
-                //                        Spacer()
-                //                        Button{
-                //                            focus = false
-                //                        }label: {
-                //                            Image(systemName: "keyboard.chevron.compact.down")
-//                Text("KEY_DONE")
-                //                        }
-                //                    }
-                //                }
-                
+                ToolbarItemGroup(placement: .keyboard){
+                    Spacer()
+                    Button{
+                        focus = false
+                    }label: {
+                        Text("KEY_DONE")
+                    }
+                }
             }
-            .onChange(of: inputFolder.name) { _, _ in
-                checkButtonIsDisabled()
-            }
-            
-            
+        }
+        .onChange(of: inputFolder.name) { _, _ in
+            checkButtonIsDisabled()
         }
         .onAppear{
             checkButtonIsDisabled()
-            self.focus = true
-        }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                self.focus = true
+            }        }
         
     }
     private func checkButtonIsDisabled() {

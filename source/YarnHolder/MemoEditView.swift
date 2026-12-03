@@ -57,21 +57,20 @@ struct MemoEditView: View {
                         Text("KEY_COMPLETE")
                     }
                 }
-                ToolbarItem(placement: .keyboard){
-                    HStack{
-                        Spacer()
-                        Button{
-                            focus = false
-                        }label: {
-                            Text("KEY_DONE")
-                        }
+                ToolbarItemGroup(placement: .keyboard){
+                    Spacer()
+                    Button{
+                        focus = false
+                    }label: {
+                        Text("KEY_DONE")
                     }
                 }
-                
             }
         }
         .onAppear{
-            focus = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                self.focus = true
+            }
         }
     }
 }
